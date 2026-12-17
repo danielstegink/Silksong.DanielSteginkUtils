@@ -10,12 +10,12 @@ namespace DanielSteginkUtils.ExternalFiles
     public static class GetAssetBundle
     {
         /// <summary>
-        /// Loads an asset bundle from the given path. This may not work with bundles in nested folders, such as scene bundles.
+        /// Loads an asset bundle from the given path.
         /// 
         /// Asset bundles can be finicky about when you load them, so I recommend getting them when the GameManager wakes up.
         /// 
-        /// Note that multiple apps loading the same bundle can cause errors, so make sure to use 
-        /// the bundle's Unload function after you've acquired the assets you need.
+        /// Note that multiple apps loading the same bundle can cause errors, so make sure to use the bundle's Unload function 
+        /// after you've acquired the assets you need.
         /// </summary>
         /// <param name="path">Path of the bundle file. 
         ///                     Do not include the root folder Hollow Knight Silksong_Data\StreamingAssets\aa\OS_FOLDER_NAME.
@@ -41,6 +41,16 @@ namespace DanielSteginkUtils.ExternalFiles
                 Logging.Log("GetBundle", $"Error loading bundle {path}", performLogging);
             }
             return bundle;
+        }
+
+        /// <summary>
+        /// Prints out a list of assets in the bundle to the LogOutput
+        /// </summary>
+        /// <param name="bundle"></param>
+        public static void DisplayAssets(AssetBundle bundle)
+        {
+            string assetList = string.Join(", ", bundle.GetAllAssetNames());
+            Loggers.Logging.Log("DisplayAssets", $"Assets in {bundle.name}: {assetList}");
         }
 
         ///// <summary>

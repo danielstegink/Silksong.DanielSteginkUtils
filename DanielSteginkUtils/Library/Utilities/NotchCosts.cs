@@ -17,6 +17,17 @@
             // That means a 10% increase in nail damage per notch.
             return 0.5f / UnbreakableCharmCost(3);
         }
+
+        /// <summary>
+        /// The percent increase in nail range the player should get per notch
+        /// </summary>
+        /// <returns></returns>
+        public static float NailRangePerNotch()
+        {
+            // MOP gives a 25% increase for 3 notches.
+            // So 1 notch is worth a 8.33% increase
+            return 0.25f / 3f;
+        }
         #endregion
 
         #region Spells / Tools
@@ -57,9 +68,29 @@
         /// <returns></returns>
         public static float SpellDiscountPerNotch()
         {
-            // Spell Twister uses 3 notches to reduce the cost of Spells from 33 to 24
-            return (1 - 24 / 33) / 3;
+            // Spell Twister uses 2 notches to reduce the cost of Spells from 33 to 24,
+            // making it worth a 13.64% discount per notch
+            return (1 - 24 / 33) / 2;
         }
+        #endregion
+
+        #region Damage
+        /// <summary>
+        /// The percent increase in all damage the player should get per notch
+        /// </summary>
+        /// <returns></returns>
+        public static float DamagePerNotch()
+        {
+            // Per above, an increase in Spell Damage is worth 16.67% per notch
+            // while an increase in Nail Damage is worth 10% per notch
+
+            // Applying the average of both of these would be 13.33% per notch
+            // However, it would cost 2 notches to apply this effect, so the 
+            // actual per-notch value is 6.67%
+
+            return (NailDamagePerNotch() + SpellDamagePerNotch()) / 4;
+        }
+
         #endregion
 
         #region Passive Regeneration
@@ -92,7 +123,38 @@
             // 1 Silk is worth about 11 SOUL, so for 1 notch the player should get 1 Silk every 27.5 seconds
             return secondsPerSoulPerNotch / Calculations.GetSilkPerSoul();
         }
+
+        /// <summary>
+        /// The percent reduction in cooldown to apply to Silk Hearts
+        /// </summary>
+        /// <returns></returns>
+        public static float SilkHeartReductionPerNotch()
+        {
+            // The only tool that affects Silk Hearts is Weavelight, which applies an average cooldown of about 38.5%
+            float weaveLightModifier = 1 - (2f * 2.5f / 4.25f + 1f / 1.5f) / 3f;
+
+            // As blue tools, Weavelight and Longclaw are theoretically equal
+            // Longclaw gives a range bonus of 27%, making it worth about 3 notches
+            float blueCharmNotchValue = NailRangePerNotch() / 0.27f;
+
+            // So a Silk Hearts discount is worth about 13% per notch
+            return weaveLightModifier / blueCharmNotchValue;
+        }
         #endregion
+
+        /// <summary>
+        /// The flat increase in Silk per nail swing per notch
+        /// </summary>
+        /// <returns></returns>
+        public static float SilkPerNailPerNotch()
+        {
+            // In HK, Soul Eater increases SOUL gained from nail swings by 8 for 4 notches.
+            // That means 1 notch is worth 2 SOUL per nail hit
+            float soulPerHit = 8f / 4f;
+
+            // Per Calculations, 1 Silk is equivalent to 11 SOUl, so 1 notch is worth 0.18 Silk per nail hit
+            return soulPerHit * Calculations.GetSilkPerSoul();
+        }
 
         /// <summary>
         /// The number of notches an Unbreakable charm would be worth without the cost of making it unbreakable

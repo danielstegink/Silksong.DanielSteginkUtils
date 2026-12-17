@@ -1,5 +1,12 @@
 # Changelog
-# 4.1.1
+## 5.0.0
+- Removed deprecated code
+- Updated documentation
+- Added new methods to GetTools, Calculations and NotchCosts
+- Modified EnemyDamageLogger
+- Infrastructure updates
+
+## 4.1.1
 - Added Obsolete tags to old methods
 
 ## 4.1.0

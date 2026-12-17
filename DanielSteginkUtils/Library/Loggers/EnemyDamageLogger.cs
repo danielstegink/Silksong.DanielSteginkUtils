@@ -17,10 +17,11 @@ namespace DanielSteginkUtils.Loggers
         internal static void Prefix(HealthManager __instance, HitInstance hitInstance)
         {
 #pragma warning disable Harmony003 // Harmony non-ref patch parameters modified
-            if (isActive &&
-                hitInstance.Source != null)
+            if (hitInstance.Source != null)
             {
-                Logging.Log("EnemyDamageLogger", $"Enemy {__instance.gameObject.name} taking {hitInstance.DamageDealt} damage (Type {hitInstance.AttackType}) from {hitInstance.Source.name}", true);
+                Logging.Log("EnemyDamageLogger", 
+                            $"Enemy {__instance.gameObject.name} taking {hitInstance.DamageDealt} damage (Type {hitInstance.AttackType}) from {hitInstance.Source.name}", 
+                            isActive);
             }
 #pragma warning restore Harmony003 // Harmony non-ref patch parameters modified
         }

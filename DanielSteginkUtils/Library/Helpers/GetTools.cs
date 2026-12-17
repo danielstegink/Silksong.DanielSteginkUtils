@@ -26,5 +26,17 @@ namespace DanielSteginkUtils.Helpers
 
             return equippedTools;
         }
+
+        /// <summary>
+        /// Checks if the given tool is unlocked
+        /// </summary>
+        /// <param name="toolName"></param>
+        /// <returns></returns>
+        public static bool IsUnlocked(string toolName)
+        {
+            List<ToolItem> toolData = ToolItemManager.GetUnlockedTools().ToList();
+            ToolItem tool = toolData.Where(x => x.name.Equals(toolName)).FirstOrDefault();
+            return tool != default;
+        }
     }
 }

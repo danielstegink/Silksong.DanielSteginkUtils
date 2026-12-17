@@ -11,30 +11,6 @@ namespace DanielSteginkUtils.ExternalFiles
     /// </summary>
     public static class GetSprite
     {
-        [Obsolete("This method is deprecated. Pass in the Assembly instead.")]
-        /// <summary>
-        /// Gets sprite from embedded resources
-        /// </summary>
-        /// <param name="filePath"></param>
-        /// <param name="assemblyName"></param>
-        /// <param name="performLogging"></param>
-        /// <returns></returns>
-        public static Sprite? GetLocalSprite(string filePath, string assemblyName, bool performLogging = false)
-        {
-            //SharedData.Log($"Getting local sprite {spriteId}");
-            string logPrefix = "GetSprite";
-            Logging.Log(logPrefix, $"Getting sprite {filePath} in assembly '{assemblyName}'", performLogging);
-
-            Assembly assembly = Assembly.Load(assemblyName);
-            if (assembly == null)
-            {
-                Logging.Log(logPrefix, $"Assembly '{assemblyName}' not found");
-                return null;
-            }
-
-            return GetLocalSprite(filePath, assembly, performLogging);
-        }
-
         /// <summary>
         /// Gets sprite from embedded resources
         /// </summary>
